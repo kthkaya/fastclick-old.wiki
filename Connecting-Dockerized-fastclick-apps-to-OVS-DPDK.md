@@ -2,7 +2,7 @@
 
 ![Scenario](https://image.ibb.co/mkuc9x/ovsclick.png)
 
-hey
+
 
 # 1) Creating a docker image
 Create a file named Dockerfile on the host machine and paste the following.
@@ -72,7 +72,7 @@ Finally, instantiate a container from the fastclick image using the following co
 ```
 
 # 2) Preparing OVS DPDK
-Here is a short guide for a simple Traffic source -> DPDClick Bridge -> Traffic Sink scenario
+Install OVS with DPDK
 
 OVS
 
