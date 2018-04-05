@@ -2,7 +2,7 @@
 hey
 
 # 1) Creating a docker image
-Create a file named Dockerfile on the host machine and paste the following
+Create a file named Dockerfile on the host machine and paste the following.
 
 ```
 FROM ubuntu:latest
@@ -56,6 +56,7 @@ RUN echo "Done."
 CMD ["/bin/bash"]
 ```
 
+Above Dockerfile is completely self-contained and does not need/share/copy files from the host. It fetches everything from their sources and installs them. You can edit it to make fastclick work with the desired DPDK version.
 Next, create a docker image using this docker file. Run the following command under the same folder with the docker file.
 ```
 docker build -t fastclick .   
