@@ -101,9 +101,11 @@ VIRTIOUSR0_OUT  ::  ToDPDKDevice(0);
 VIRTIOUSR1_IN  ::  FromDPDKDevice(1, PROMISC true);
 VIRTIOUSR1_OUT ::  ToDPDKDevice(1);
 
+PacketPrinter :: Printer(CONTENTS true, MAXLENGTH 1500)
+
 //-------------Logic----------------- 
-VIRTIOUSR0_IN -> VIRTIOUSR1_OUT;
-VIRTIOUSR1_IN -> VIRTIOUSR0_OUT;
+VIRTIOUSR0_IN -> PacketPrinter -> VIRTIOUSR1_OUT;
+VIRTIOUSR1_IN -> PacketPrinter -> VIRTIOUSR0_OUT;
 ```
 
 We define the DPDK EAL arguments that we need to pass to click as following.
