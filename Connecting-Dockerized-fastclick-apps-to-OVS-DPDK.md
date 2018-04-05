@@ -93,19 +93,19 @@ ovs-ofctl add-flow br0 "in_port=3 action=output:4"
 ovs-ofctl add-flow br0 "in_port=4 action=output:3"
 ```
 
-dpdkbridge.click
+packetprinter.click
 ```//-------------------Declarations-------------------------------
-VIRTIOUSR0_IN   ::  FromDPDKDevice(0, PROMISC true);
-VIRTIOUSR0_OUT  ::  ToDPDKDevice(0);
+NF-v0_IN   ::  FromDPDKDevice(0, PROMISC true);
+NF-v0_OUT  ::  ToDPDKDevice(0);
 
-VIRTIOUSR1_IN  ::  FromDPDKDevice(1, PROMISC true);
-VIRTIOUSR1_OUT ::  ToDPDKDevice(1);
+NF-v1_IN  ::  FromDPDKDevice(1, PROMISC true);
+NF-v1_OUT ::  ToDPDKDevice(1);
 
 PacketPrinter :: Printer(CONTENTS true, MAXLENGTH 1500)
 
 //-------------Logic----------------- 
-VIRTIOUSR0_IN -> PacketPrinter -> VIRTIOUSR1_OUT;
-VIRTIOUSR1_IN -> PacketPrinter -> VIRTIOUSR0_OUT;
+NF-v0_IN -> PacketPrinter -> NF-v1_OUT;
+NF-v1_IN -> PacketPrinter -> NF-v0_OUT;
 ```
 
 We define the DPDK EAL arguments that we need to pass to click as following.
