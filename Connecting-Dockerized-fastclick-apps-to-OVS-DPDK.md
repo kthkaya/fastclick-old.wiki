@@ -65,7 +65,7 @@ docker build -t fastclick .
 
 Finally, instantiate a container from the fastclick image using the following command, where _myContName_ is name of your preference for the instance.
 ```
- docker run -ti --name="myContName" -v /dev/hugepages:/dev/hugepages -v /usr/local/var/run/openvswitch:/var/run/openvswitch --privileged fastclickv1:latest
+ docker run -ti --name="myContName" -v /dev/hugepages:/dev/hugepages -v /usr/local/var/run/openvswitch:/var/run/openvswitch --privileged fastclick:latest
 ```
 
 # 2) Preparing OVS DPDK
