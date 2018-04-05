@@ -115,7 +115,7 @@ export EAL_PARAMS="-l 5-7 --master-lcore 5 -n 1 \
 --vdev=virtio_user0,path=/usr/local/var/run/openvswitch/NF-eth0,mac=00:00:91:00:00:01 \
 --vdev=virtio_user1,path=/usr/local/var/run/openvswitch/NF-eth1,mac=00:00:91:00:00:02"
 ```
---vdev argument has to start with "virtio_user" followed by a number as interface index. **IMPORTANT:**This argument is host scoped and not container scoped. If you plan to run a multi-container scenario, each container must have unique indexes.
+--vdev argument has to start with "virtio_user" followed by a number as interface index. **IMPORTANT:** This argument is host scoped and not container scoped. If you plan to run a multi-container scenario, each container must have unique indexes.
 Finally, run click
 ```
 click --dpdk $EAL_PARAMS -- dpdkbridge.click
