@@ -119,7 +119,7 @@ export EAL_PARAMS="-l 5-7 --master-lcore 5 -n 1 \
 
 Finally, run click
 ```
-click --dpdk $EAL_PARAMS -- dpdkbridge.click
+click --dpdk $EAL_PARAMS -- packetprinter.click
 ```
 
 Providing the virtio user interface as a From/ToDPDKDevice is a matter of specifying the path to the socket file that OVS created, in the EAL parameters. So if you want to containerize click, just map the _/usr/local/var/run/openvswitch_ folder on the host to the container (additionally you need to map the hugepages mount to the container as well).
