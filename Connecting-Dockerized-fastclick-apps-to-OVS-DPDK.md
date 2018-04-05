@@ -57,11 +57,16 @@ CMD ["/bin/bash"]
 ```
 
 Above Dockerfile is completely self-contained and does not need/share/copy files from the host. It fetches everything from their sources and installs them. You can edit it to make fastclick work with the desired DPDK version.
+
 Next, create a docker image using this docker file. Run the following command under the same folder with the docker file.
 ```
 docker build -t fastclick .   
 ```
 
+Finally, instantiate a container from the fastclick image using the following command, where _myame_
+```
+ docker run -ti --name="_myname_" -v /dev/hugepages:/dev/hugepages -v /usr/local/var/run/openvswitch:/var/run/openvswitch --privileged fastclickv1:latest
+```
 
 # 2) Preparing OVS DPDK
 Here is a short guide for a simple Traffic source -> DPDClick Bridge -> Traffic Sink scenario
